@@ -5,7 +5,7 @@ export const kafkaConfig: KafkaOptions = {
   options: {
     client: {
       clientId: 'worker-service',
-      brokers: ['localhost:9092'],
+      brokers: ['localhost:29092'],
     },
     consumer: {
       groupId: 'worker-consumer',

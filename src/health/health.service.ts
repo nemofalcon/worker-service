@@ -1,12 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
-import { db } from 'src/db/db.service';
+import { db } from "src/db/db.service";
 
-@Controller('health')
-export class HealthController {
-
-  @Get()
-  async health() {
-
+export class HealthService {
+  async checkHealth() {
     const start = Date.now();
 
     let dbStatus = 'ok';
@@ -23,15 +18,13 @@ export class HealthController {
     const responseTime = Date.now() - start;
 
     const status =
-      dbStatus === 'ok' && kafkaStatus === 'ok'
-        ? 'ok'
-        : 'degraded';
+      dbStatus === 'ok' && kafkaStatus === 'ok' ? 'ok' : 'degraded';
 
     return {
       status,
 
       service: {
-        name: process.env.SERVICE_NAME || 'service',
+        name: process.env.SERVICE_NAME || 'auth-service',
         version: process.env.APP_VERSION || '1.0.0',
         environment: process.env.NODE_ENV || 'development',
       },
@@ -54,7 +47,6 @@ export class HealthController {
           heapUsed: memory.heapUsed,
         },
       },
-
     };
   }
 }
