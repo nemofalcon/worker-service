@@ -1,12 +1,12 @@
 import pino from 'pino';
 
 const pinoLogger = pino({
-  level: process.env.LOG_LEVEL || 'info',
+  level: 'info',
 
   timestamp: pino.stdTimeFunctions.isoTime,
 
   base: {
-    service: process.env.SERVICE_NAME || 'unknown-service',
+    service: 'worker-service',
   },
 
   transport: {
@@ -20,7 +20,6 @@ const pinoLogger = pino({
 });
 
 export class LoggerService {
-
   static info(message: string, meta?: Record<string, any>) {
     pinoLogger.info(meta || {}, message);
   }
